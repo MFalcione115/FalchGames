@@ -26,19 +26,18 @@ body.th-pixel-cabinet {
 .th-pixel-cabinet::after { opacity: 1; background: var(--stars) repeat 0 0 / 420px 390px; image-rendering: pixelated; }
 
 /* panels: square, notched corners, a dark outline and a light-over-dark bevel */
-.th-pixel-cabinet :is(.top__row, .foot__row, .gp__card, .doc, .gp__cat) {
+.th-pixel-cabinet :is(.foot__row, .gp__card, .doc, .gp__cat) {
   background: var(--panel); border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: 0 -3px 0 var(--void), 0 3px 0 var(--void), -3px 0 0 var(--void), 3px 0 0 var(--void),
     inset 3px 3px 0 var(--panel-hi), inset -3px -3px 0 var(--panel-lo);
 }
-.th-pixel-cabinet :is(.btn, .badge, .chip, .top__mail, .nav a) { border-radius: 0; }
+.th-pixel-cabinet :is(.btn, .badge, .chip) { border-radius: 0; }
 .th-pixel-cabinet .skip { border-radius: 0; }
 .th-pixel-cabinet .foot { color: var(--ink); }
-.th-pixel-cabinet :is(.foot a, .foot p, .foot__about p, .foot__h, .nav a, .foot__mail) { color: var(--ink); }
-.th-pixel-cabinet .nav a:is(:hover, [aria-current="page"]) { background: var(--btn-bg); color: var(--btn-ink); }
+.th-pixel-cabinet :is(.foot a, .foot p, .foot__about p, .foot__h, .foot__mail) { color: var(--ink); }
 
 /* bitmap type for titles, labels and buttons; long reading text stays in the system font */
-.th-pixel-cabinet :is(h1, h2, h3, .gp__tag, .gp__meta, .chip, .badge, .btn, .top__mail, .nav a, .brand, .gp__crumb a, .gp__details dt, .dev figcaption) { font-family: var(--pixel); letter-spacing: 0; }
+.th-pixel-cabinet :is(h1, h2, h3, .gp__tag, .gp__meta, .chip, .badge, .btn, .foot .brand, .gp__crumb a, .gp__details dt, .dev figcaption) { font-family: var(--pixel); letter-spacing: 0; }
 .th-pixel-cabinet :is(h1, h2) { color: var(--head); font-weight: 700; text-wrap: balance; }
 .th-pixel-cabinet h3 { color: var(--head); font-size: 1rem; }
 .th-pixel-cabinet h2 { font-size: 1.3rem; line-height: 1.25; }
@@ -61,7 +60,6 @@ body.th-pixel-cabinet {
 .th-pixel-cabinet .chip::before { border-radius: 0; box-shadow: none; background: #F2745C; }
 .th-pixel-cabinet .badges, .th-pixel-cabinet .gp__legal { gap: 14px; }
 .th-pixel-cabinet .btn--off { background: transparent; color: var(--ink); border: 3px dashed var(--head); box-shadow: none; font-size: .9rem; }
-.th-pixel-cabinet .top__mail { background: var(--btn-bg); color: var(--btn-ink); font-size: .75rem; }
 
 /* the store banner, the game list as menu tiles, and the screenshots */
 .gp__banner { display: block; width: 100%; height: auto; box-shadow: 0 -3px 0 #12101C, 0 3px 0 #12101C, -3px 0 0 #12101C, 3px 0 0 #12101C, 0 0 0 6px #F7B267; image-rendering: pixelated; }
@@ -78,10 +76,14 @@ body.th-pixel-cabinet {
 .th-pixel-cabinet .dev figcaption { color: var(--ink); font-size: .7rem; }
 .th-pixel-cabinet :focus-visible { border-radius: 0; }
 
-/* the bitmap font is wide: keep the header on one line on phones */
-@media (max-width: 600px) {
-  .th-pixel-cabinet .top__row { padding-inline: 12px 6px; }
-  .th-pixel-cabinet .brand { font-size: .8rem; }
-  .th-pixel-cabinet .nav a { font-size: .65rem; padding-inline: 8px; }
-  .th-pixel-cabinet .top__mail { font-size: .6rem; padding-inline: 8px; }
+/* top bar: the website's own glass bar, shape and type, tinted with the game's night sky */
+.th-pixel-cabinet .top {
+  --glass-hi: rgba(255, 255, 255, .85); --glass: rgba(127, 208, 245, .55); --edge: rgba(45, 74, 158, .45); --edge-soft: rgba(45, 74, 158, .22);
+  --shine: rgba(255, 255, 255, .8); --ink: #12101C; --muted: #3B2A5B; --btn-bg: #2D4A9E; --btn-ink: #E8F4F8;
+}
+@media (prefers-color-scheme: dark) {
+  .th-pixel-cabinet .top {
+    --glass-hi: rgba(122, 59, 126, .78); --glass: rgba(45, 74, 158, .72); --edge: rgba(249, 231, 159, .5); --edge-soft: rgba(249, 231, 159, .18);
+    --shine: rgba(249, 231, 159, .35); --ink: #E8F4F8; --muted: #E8F4F8; --btn-bg: #F9E79F; --btn-ink: #12101C;
+  }
 }

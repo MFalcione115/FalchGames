@@ -1,0 +1,82 @@
+/* Hatch & Smash pages: the game's "Kaiju defense terminal" look (Docs/STYLE_GUIDE.md): void, gunmetal, olive steel,
+   phosphor, amber, alert red and bone; riveted plates, hazard stripes and rubber keys. Hard edges, no smooth shapes.
+   Headings are drawn from the game's own 5x7 font. The game has one dark look, so these pages are always dark. */
+html:has(body.th-hatch-and-smash) { background: #0d1210; color-scheme: dark; }
+body.th-hatch-and-smash {
+  --void: #0d1210; --gun: #1b2620; --olive: #3c4636; --olive-hi: #6a7554; --phos: #c9d98a; --amber: #d9b441; --alert: #c8452b; --bone: #e8e2c8;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #0d1210; --ink: #e8e2c8; --muted: #e8e2c8; --faint: #c9d98a; --link: #d9b441; --line: rgba(201, 217, 138, .25);
+  --glass: #1b2620; --glass-hi: #3c4636; --edge: #6a7554; --edge-soft: #3c4636; --btn-bg: #d9b441; --btn-ink: #0d1210;
+  color: var(--ink);
+  background: radial-gradient(#1b2620 1px, transparent 1.5px) 0 0 / 6px 6px, #0d1210;
+}
+.th-hatch-and-smash::before, .th-hatch-and-smash::after { display: none; }
+
+/* riveted steel plates */
+.th-hatch-and-smash :is(.foot__row, .gp__card, .doc) {
+  background-color: var(--gun);
+  background-image: linear-gradient(var(--olive-hi), var(--olive-hi)), linear-gradient(var(--olive-hi), var(--olive-hi)),
+    linear-gradient(var(--olive-hi), var(--olive-hi)), linear-gradient(var(--olive-hi), var(--olive-hi));
+  background-size: 5px 5px; background-repeat: no-repeat;
+  background-position: left 9px top 9px, right 9px top 9px, left 9px bottom 9px, right 9px bottom 9px;
+  border: 3px solid; border-color: var(--olive-hi) var(--void) var(--void) var(--olive-hi); border-radius: 0;
+  box-shadow: 0 0 0 3px var(--void), inset 0 0 0 2px var(--olive);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.th-hatch-and-smash :is(.btn, .badge, .chip, .skip) { border-radius: 2px; }
+.th-hatch-and-smash :is(.foot .brand, .btn, .badge, .chip, h3, .gp__meta, .gp__crumb a, .gp__details dt, .dev figcaption, .foot__h) {
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em;
+}
+
+/* headings in the game's pixel font */
+.th-hatch-and-smash :is(h1, h2)[data-px] { display: flex; flex-wrap: wrap; gap: .45em .7em; line-height: 1; letter-spacing: 0; }
+.th-hatch-and-smash [data-px] svg { display: block; height: 1em; max-width: 100%; fill: currentColor; shape-rendering: crispEdges; }
+.th-hatch-and-smash h2 { color: var(--phos); font-size: 1.05rem; margin: 0 0 18px; }
+.th-hatch-and-smash h3 { color: var(--amber); font-size: .9rem; }
+.th-hatch-and-smash .gp__intro h1 { color: var(--bone); font-size: clamp(1.9rem, 4.2vw, 3rem); margin: 18px 0 16px; }
+.th-hatch-and-smash .gp__intro h1 svg { filter: drop-shadow(0 .16em 0 var(--alert)); }
+.th-hatch-and-smash .gp__tag { font-family: var(--mono); color: var(--phos); }
+.th-hatch-and-smash .gp__meta { color: var(--amber); font-size: .8rem; }
+.th-hatch-and-smash .doc h1 { color: var(--bone); font-size: clamp(1.3rem, 3.4vw, 2rem); margin-bottom: 14px; }
+.th-hatch-and-smash .doc h2 { margin: 2.2em 0 .9em; font-size: .95rem; }
+.th-hatch-and-smash :is(.gp__card p, .gp__card li, .doc p, .doc li, .doc strong, .gp__crumb a) { color: var(--bone); }
+.th-hatch-and-smash .doc .updated { color: var(--phos); }
+.th-hatch-and-smash :is(.doc a, .gp__links a, .gp__card a:not(.btn), .gp__details a) { color: var(--amber); }
+.th-hatch-and-smash .ticks li::before { border-radius: 0; background: var(--amber); }
+
+/* hazard stripes along the top of each section plate */
+.th-hatch-and-smash .gp__card { position: relative; padding-top: clamp(34px, 4vw, 46px); }
+.th-hatch-and-smash .gp__card::before { content: ""; position: absolute; left: 24px; right: 24px; top: 8px; height: 7px;
+  background: repeating-linear-gradient(135deg, var(--amber) 0 9px, var(--void) 9px 18px); }
+
+/* rubber keys with visible travel */
+.th-hatch-and-smash :is(.btn--outline, .btn--cta) {
+  font-size: .78rem; border: 2px solid var(--void); -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: var(--olive); color: var(--bone); box-shadow: inset 0 2px 0 var(--olive-hi), 0 4px 0 var(--void);
+}
+.th-hatch-and-smash .btn--cta { background: var(--amber); color: var(--void); box-shadow: inset 0 2px 0 #f2d779, 0 4px 0 var(--void); font-weight: 800; font-size: .85rem; }
+.th-hatch-and-smash :is(.btn--outline, .btn--cta):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--void); }
+.th-hatch-and-smash .badge { background: var(--gun); border: 2px solid var(--olive-hi); color: var(--phos); font-size: .72rem; }
+.th-hatch-and-smash .chip { background: var(--void); border: 2px solid var(--olive-hi); color: var(--phos); font-size: .74rem; }
+.th-hatch-and-smash .chip::before { border-radius: 0; box-shadow: none; background: var(--phos); }
+.th-hatch-and-smash .chip--warm::before { background: var(--amber); }
+
+/* the store banner behind a steel frame, and screenshots in recessed instrument windows */
+.th-hatch-and-smash .gp__banner { box-shadow: 0 0 0 3px var(--olive-hi), 0 0 0 9px var(--gun), 0 0 0 12px var(--void); image-rendering: pixelated; margin-block: 6px 8px; width: calc(100% - 24px); margin-inline: 12px; }
+.th-hatch-and-smash .gp__shots img { border-radius: 2px; box-shadow: 0 0 0 3px var(--olive-hi); }
+.th-hatch-and-smash .gp__shots { padding: 4px 4px 14px; }
+.th-hatch-and-smash .gp__update { border-radius: 0; }
+.th-hatch-and-smash .dev figcaption { color: var(--phos); font-size: .68rem; }
+.th-hatch-and-smash .foot { color: var(--bone); }
+.th-hatch-and-smash :focus-visible { border-radius: 0; outline-color: var(--amber); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* top bar: the website's own glass bar, shape and type, tinted olive steel with the red glow of the city */
+.th-hatch-and-smash .top {
+  --glass-hi: rgba(106, 117, 84, .8); --glass: rgba(27, 38, 32, .82); --edge: rgba(201, 217, 138, .45); --edge-soft: rgba(201, 217, 138, .16);
+  --shine: rgba(232, 226, 200, .3); --ink: #e8e2c8; --muted: #e8e2c8; --btn-bg: #d9b441; --btn-ink: #0d1210;
+}
+.th-hatch-and-smash .top__row { background-image: linear-gradient(90deg, transparent 55%, rgba(200, 69, 43, .38)), linear-gradient(150deg, var(--glass-hi), var(--glass)); }
+
+/* the pixel headings have no line box of their own, so give the label above one some air */
+.th-hatch-and-smash .chip + h2 { margin-top: 18px; }

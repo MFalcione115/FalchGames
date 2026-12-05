@@ -150,6 +150,9 @@ window.GAMES = [
     color: "#f5b921",
     accent: "#8a5a00",
     gallery: { folded: "hatch-folded.png", unfolded: "hatch-unfolded.png" },
+    theme: "hatch-and-smash",
+    headingFont: "hatch",   // headings drawn with the game's own pixel font
+    banner: ["media/hatch-and-smash/header.webp", 1920, 823, "Hatch & Smash: red eyes behind the containment bars over a burning city."],
     name: "Hatch & Smash",
     tagline: "Hatch it. Grow it. Smash it.",
     status: "live",

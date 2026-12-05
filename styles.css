@@ -535,3 +535,6 @@ p { margin: 0 0 1em; }
 .gp__shots img { display: block; height: clamp(240px, 52vw, 420px); width: auto; max-width: none; border-radius: 14px; }
 .gp { grid-template-columns: minmax(0, 1fr); }
 .gp__card .gp__shots { margin-bottom: 0; }
+
+/* a themed game's header art */
+.gp__banner { display: block; width: 100%; height: auto; }
