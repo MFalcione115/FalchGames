@@ -56,7 +56,7 @@ window.STUDIO = {
   ],
   background: [
     "Falcione Productions, LLC is a limited liability company registered in the Commonwealth of Pennsylvania. It owns and operates this website and publishes games under the Falch Games name.",
-    "The studio is working on six titles: Hatch & Smash, a kaiju collector; Dungeon Crawler, a first-person pixel roguelike; Cold Case, a detective roguelike; Pixel Cabinet, a collection of 36 classic games in one pixel-art app; Void Chain, a roguelike marble shooter; and Wavefold, a synthesizer. Each title's page lists the devices it supports and what stage it has reached.",
+    "The studio is working on five titles: Hatch & Smash, a kaiju collector; Dungeon Crawler, a first-person pixel roguelike; Cold Case, a detective roguelike; Pixel Cabinet, a collection of 36 classic games in one pixel-art app; and Void Chain, a roguelike marble shooter. Each title's page lists the devices it supports and what stage it has reached.",
   ],
   organization: {
     intro: "The company is small and its structure is simple, so it is clear who is responsible for what.",
@@ -254,7 +254,7 @@ window.GAMES = [
     media: { src: "media/pixel-cabinet/card.webp", alt: "Pixel Cabinet, 36 classic games." },
     banner: ["media/pixel-cabinet/header.webp", 1920, 823, "Pixel Cabinet, 36 classic games."],
     shots: [["media/pixel-cabinet/duo-01.webp", 620, 902, "36 classic games, no ads: the main menu."], ["media/pixel-cabinet/duo-02.webp", 620, 902, "Chess, checkers and more: a chess game."], ["media/pixel-cabinet/duo-03.webp", 620, 902, "2 players, 1 screen: two-player checkers."], ["media/pixel-cabinet/duo-04.webp", 620, 902, "Solitaire and card games."], ["media/pixel-cabinet/duo-05.webp", 620, 902, "Mini golf, pool and pinball: a mini golf hole."], ["media/pixel-cabinet/duo-06.webp", 620, 902, "Puzzles for any moment: sudoku."]],
-    size: "third",
+    size: "half",
     summary:
       "36 classic games in one pixel-art app. No ads, no in-app purchases and no tracking. Buy it once and carry a whole games cabinet: chess, solitaire, sudoku, mini golf, pinball and 31 more. Play the computer, or share one screen and play a friend.",
     catalog: [
@@ -268,7 +268,6 @@ window.GAMES = [
     features: [
       "One or two players on one iPhone or iPad",
       "Three computer skill levels",
-      "12 Game Center leaderboards",
       "Progress follows you between your devices with iCloud",
       "Light and dark looks, with menu music",
       "Designed for iPhone Duo, and plays on other iPhones and on iPad",
@@ -276,6 +275,8 @@ window.GAMES = [
   },
   {
     id: "void-chain",
+    theme: "void-chain",
+    banner: ["media/void-chain/header.webp", 1920, 823, "Void Chain: chains of planets winding past a black hole, with the title in the middle."],
     released: "", appStore: "", updates: [],
     color: "#b26bff",
     accent: "#6d3fd1",
@@ -285,7 +286,7 @@ window.GAMES = [
     status: "development",
     genre: "Roguelike marble shooter",
     platforms: "iPhone Duo, iPhone",
-    size: "third",
+    size: "half",
     summary:
       "A chain of planets spirals toward a black hole, and you are the last probe in orbit. Fire planets into the chain, match three or more, and clear it before the void feeds. Every run is built from the relics you find along the way. Designed for the iPhone Duo, and it also runs on iPhone.",
     features: [
@@ -299,30 +300,6 @@ window.GAMES = [
     ],
     folded: "Play on the cover display.",
     unfolded: "Unfold it and the board spreads across both halves, even in the middle of a run.",
-  },
-  {
-    id: "wavefold",
-    released: "", appStore: "", updates: [],
-    color: "#17c3b2",
-    accent: "#00746d",
-    shape: "bars",
-    name: "Wavefold",
-    tagline: "A synthesizer you can jam on, made for the fold.",
-    status: "development",
-    genre: "Synthesizer and music app",
-    platforms: "iPhone Duo, iPhone, iPad",
-    size: "third",
-    summary:
-      "A synthesizer for iPhone, iPad and the iPhone Duo that is fun to jam on and deep enough for producers. It has its own audio engine, a piano roll, a MIDI looper and a set of effects. It is made for the iPhone Duo's two displays, and it also runs on iPhone and iPad.",
-    features: [
-      "A piano roll with recording and a MIDI looper.",
-      "An arpeggiator, delay and reverb, with a bitcrusher and flanger available in Pro.",
-      "Its own audio engine, written from scratch with no third-party audio library.",
-      "MIDI export is free. WAV export is part of Pro.",
-      "Free to download, with an optional Pro subscription (monthly or yearly) for more sounds, extra effects and patterns, and unlimited saved sounds.",
-    ],
-    folded: "A compact layout made for the cover display and quick jamming.",
-    unfolded: "The piano roll comes first, with Sound, FX, Arp and Loop windows opening beside it.",
   },
 ];
 
@@ -374,15 +351,14 @@ window.PRIVACY = {
   "pixel-cabinet": {
     updated: "December 5, 2026",
     note: "",
-    short: "We do not collect any information from you. Pixel Cabinet has no accounts, ads, analytics, tracking or in-app purchases, and we run no servers for it. If you use iCloud or Game Center, Apple provides those services under Apple's privacy policy.",
+    short: "We do not collect any information from you. Pixel Cabinet has no accounts, ads, analytics, tracking or in-app purchases, and we run no servers for it. If you use iCloud, Apple provides that service under Apple's privacy policy.",
     sections: [
-      { h: "What is kept on your device", p: ["The app saves, in its own storage: your settings (appearance, sound, controls and computer skill), best scores and game statistics, leaderboard progress, your play-money chip balance, games in progress in the games that can be resumed, and which first-time tips you have seen. We never receive any of it. Deleting the app deletes what it keeps on your device."] },
-      { h: "iCloud", p: ["If you are signed in to iCloud, the app uses Apple's iCloud key-value storage to keep your settings, best scores, leaderboard progress, chip balance and seen tips the same on your own devices. This data is held in your iCloud account under Apple's privacy policy. We cannot see it. You can turn it off for the app in your device's iCloud settings. Games in progress are not synced."] },
-      { h: "Game Center", p: ["If you are signed in to Apple's Game Center, the app sends your scores to Game Center and shows leaderboards, including other players' Game Center names and scores. Your own Game Center name and scores may be visible to other players, as your Game Center settings allow. Apple provides this service under Apple's privacy policy. We never see your Apple Account. The app works if you are not signed in."] },
+      { h: "What is kept on your device", p: ["The app saves, in its own storage: your settings (appearance, sound, controls and computer skill), best scores and game statistics, your play-money chip balance, games in progress in the games that can be resumed, and which first-time tips you have seen. We never receive any of it. Deleting the app deletes what it keeps on your device."] },
+      { h: "iCloud", p: ["If you are signed in to iCloud, the app uses Apple's iCloud key-value storage to keep your settings, best scores, chip balance and seen tips the same on your own devices. This data is held in your iCloud account under Apple's privacy policy. We cannot see it. You can turn it off for the app in your device's iCloud settings. Games in progress are not synced."] },
       { h: "What the app does not do", ul: [
         "It does not ask for your name, email address or any account.",
         "It does not use your camera, microphone, photos, contacts or location.",
-        "It does not read your Game Center friends list.",
+        "It does not use Game Center.",
         "It has no ads, analytics or tracking tools, and reads no advertising identifier.",
         "It has no in-app purchases.",
         "Its sound and music are generated on your device."] },
@@ -411,21 +387,4 @@ window.PRIVACY = {
     ],
   },
 
-  "wavefold": {
-    short: "Wavefold does not collect, store on a server, share or sell any personal information. It has no accounts, no ads, no analytics and no tracking.",
-    sections: [
-      { h: "What stays on your device", p: ["Your projects, patterns, voice recordings, sounds, effects settings and options are saved only on your device, in the app's own storage. We cannot see them. If you delete the app, they are deleted with it, unless you exported them first."] },
-      { h: "MIDI and Bluetooth", p: ["If you connect a MIDI keyboard, controller or another app, Wavefold exchanges MIDI notes and clock signals with it on your device. If you connect a Bluetooth MIDI device, the app uses Bluetooth only for that. None of this is sent to us or anyone else."] },
-      { h: "iCloud", p: ["If you are signed in to iCloud, Wavefold keeps your projects and voice recordings in your own iCloud Drive, so they are on all your devices. They are stored in your private iCloud account, under Apple's terms and privacy policy, and we cannot see or access them. You can turn this off in the app's settings, and your projects then stay on the device only."] },
-      { h: "What we do not collect", ul: [
-        "No account or sign-in is needed, and none exists.",
-        "No analytics, advertising or tracking tools are used, and no advertising identifier is read.",
-        "The app does not use your camera, contacts, photos or location.",
-        "The microphone is used only while you record onto a voice track, and only after you allow it. The sound is saved on your device as part of your project and is never sent to us or anyone else. You can turn the permission off at any time in iOS Settings.",
-        "The app does not connect to any server run by us."] },
-      { h: "Files you export", p: ["When you export audio or MIDI, the file is made on your device and handed to the iOS share sheet. Where it goes next (Files, AirDrop, Messages or another app) is your choice and is governed by that app's own policy."] },
-      { h: "Wavefold Pro subscriptions", p: ["Subscriptions are sold and managed by Apple through the App Store. Apple handles your payment and billing details, and we never receive your name, card or Apple Account details. The app only asks the App Store whether a subscription is active on your Apple Account."] },
-      { h: "Children", p: ["Wavefold collects no personal information from anyone, including children."] },
-    ],
-  },
 };

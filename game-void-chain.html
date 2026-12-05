@@ -10,6 +10,7 @@
   <meta name="theme-color" content="#eef0fb" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="void-chain.css">
 
   <!--meta:start-->
   <link rel="canonical" href="https://www.falchgames.com/game-void-chain">
@@ -32,7 +33,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!--meta:end-->
 </head>
-<body class="legal">
+<body class="legal th-void-chain">
   <a class="skip" href="#doc">Skip to the content</a>
   <header class="top">
     <div class="wrap top__row">
@@ -53,6 +54,7 @@
   <main id="doc">
     <div class="wrap gp" style="--game:#b26bff;--game-deep:#6d3fd1">
       <p class="gp__crumb"><a href="games">&larr; All games</a></p>
+      <img class="gp__banner" src="media/void-chain/header.webp" width="1920" height="823" alt="Void Chain: chains of planets winding past a black hole, with the title in the middle.">
       <header class="gp__hero">
         <div class="gp__intro">
           <p class="chip">In development</p>
@@ -73,13 +75,16 @@
         <div class="gp__media gp__media--devices" style="--game:#b26bff;--game-deep:#6d3fd1"><div class="devs" style="grid-template-columns:82.5fr 164.9fr"><figure class="dev dev--duo-folded" style="--w:82.5;--h:118.0"><div class="dev__body"><div class="dev__screen"><img src="shots/void-chain-duo-folded.jpg" alt="Void Chain on the folded iPhone Duo cover display." decoding="async"></div></div><figcaption>iPhone Duo, folded</figcaption></figure><figure class="dev dev--duo-unfolded" style="--w:164.9;--h:118.0"><div class="dev__body"><div class="dev__screen"><img src="shots/void-chain-duo-unfolded.jpg" alt="Void Chain on the unfolded iPhone Duo inner display." decoding="async"><i class="dev__crease" aria-hidden="true"></i></div></div><figcaption>iPhone Duo, unfolded</figcaption></figure></div></div>
       </header>
 
-      <section class="gp__card" aria-labelledby="about-h">
-        <h2 id="about-h">About Void Chain</h2>
+      <details class="drop gp__card" open>
+        <summary><h2 id="about-h">About Void Chain</h2></summary>
+        <div class="drop__body">
         <p>A chain of planets spirals toward a black hole, and you are the last probe in orbit. Fire planets into the chain, match three or more, and clear it before the void feeds. Every run is built from the relics you find along the way. Designed for the iPhone Duo, and it also runs on iPhone.</p>
-      </section>
+        </div>
+      </details>
 
-      <section class="gp__card" aria-labelledby="feat-h">
-        <h2 id="feat-h">Features</h2>
+      <details class="drop gp__card">
+        <summary><h2 id="feat-h">Features</h2></summary>
+        <div class="drop__body">
         <ul class="ticks">
           <li>A roguelike run across eight sectors, from Mercury to Neptune, with boss fights on the way.</li>
           <li>Relics that change the rules: 33 of them, many built to work together.</li>
@@ -89,14 +94,18 @@
           <li>Painterly art, haptics, controller support, a home-screen widget and iCloud sync.</li>
           <li>Free to play. Ads between runs can be removed with an optional monthly subscription ($2.99 a month in the US, renews automatically, cancel any time in your Apple Account settings), and rewarded ads are always your choice.</li>
         </ul>
-      </section>
-      <section class="gp__card" aria-labelledby="fold-h">
-        <h2 id="fold-h">On the iPhone Duo</h2>
+        </div>
+      </details>
+      <details class="drop gp__card">
+        <summary><h2 id="fold-h">On the iPhone Duo</h2></summary>
+        <div class="drop__body">
         <div class="gp__fold"><div><h3>Folded</h3><p>Play on the cover display.</p></div><div><h3>Unfolded</h3><p>Unfold it and the board spreads across both halves, even in the middle of a run.</p></div></div>
-      </section>
+        </div>
+      </details>
 
-      <section class="gp__card" aria-labelledby="det-h">
-        <h2 id="det-h">Details</h2>
+      <details class="drop gp__card">
+        <summary><h2 id="det-h">Details</h2></summary>
+        <div class="drop__body">
         <dl class="gp__details">
           <div><dt>Release date</dt><dd>To be announced</dd></div>
           <div><dt>Status</dt><dd>In development</dd></div>
@@ -105,21 +114,26 @@
           <div><dt>Platforms</dt><dd>iPhone Duo, iPhone</dd></div>
           <div><dt>Developer</dt><dd>Falch Games, the game studio of Falcione Productions, LLC</dd></div>
         </dl>
-      </section>
+        </div>
+      </details>
 
-      <section class="gp__card" aria-labelledby="upd-h">
-        <h2 id="upd-h">Recent updates</h2>
+      <details class="drop gp__card">
+        <summary><h2 id="upd-h">Recent updates</h2></summary>
+        <div class="drop__body">
           <p class="gp__empty">No updates yet. The first one will appear here as soon as there is something to say.</p>
-      </section>
+        </div>
+      </details>
 
-      <section class="gp__card" aria-labelledby="legal-h">
-        <h2 id="legal-h">Terms of Service, privacy and support</h2>
+      <details class="drop gp__card">
+        <summary><h2 id="legal-h">Terms of Service, privacy and support</h2></summary>
+        <div class="drop__body">
         <ul class="gp__links">
           <li><a href="terms">Terms of Service</a></li>
           <li><a href="privacy-void-chain">Privacy Policy for Void Chain</a></li>
           <li>Questions: <a href="mailto:support@falchgames.com">support@falchgames.com</a></li>
         </ul>
-      </section>
+        </div>
+      </details>
     </div>
   </main>
   <footer class="foot">
