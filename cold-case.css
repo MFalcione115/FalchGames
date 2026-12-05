@@ -1,0 +1,86 @@
+/* Cold Case pages: the game's own look. Two tones only, a paper and an ink (its "Case File" theme, and "Night Desk",
+   the same two swapped, in dark mode), dithered texture and monospaced type. Boxes inside a window use a lighter
+   step of the paper so they are easy to pick out. Loaded after styles.css. */
+body.th-cold-case {
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --paper: #F3EAD3; --ink-c: #191613; --page: #E4D8BC; --box: #FFFBF0; --dot: rgba(25, 22, 19, .22);
+  --bg: var(--page); --ink: var(--ink-c); --muted: var(--ink-c); --faint: #3d362d; --link: var(--ink-c);
+  --line: rgba(25, 22, 19, .3); --glass: var(--paper); --glass-hi: var(--paper); --edge: var(--ink-c); --edge-soft: rgba(25, 22, 19, .4);
+  --btn-bg: var(--ink-c); --btn-ink: var(--paper);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 6px 6px, var(--page);
+}
+@media (prefers-color-scheme: dark) {
+  body.th-cold-case {
+    --paper: #221E1A; --ink-c: #F3EAD3; --page: #12100E; --box: #342E27; --dot: rgba(243, 234, 211, .13);
+    --faint: #D9CFB6; --line: rgba(243, 234, 211, .28); --edge-soft: rgba(243, 234, 211, .4); --btn-ink: #191613;
+  }
+}
+html:has(body.th-cold-case) { background: #E4D8BC; }
+@media (prefers-color-scheme: dark) { html:has(body.th-cold-case) { background: #12100E; } }
+.th-cold-case::before, .th-cold-case::after { display: none; }
+
+/* case-file cards: square, a heavy ink rule and a hard shadow */
+.th-cold-case :is(.foot__row, .gp__card, .doc) {
+  background: var(--paper); border: 3px solid var(--ink-c); border-radius: 0; box-shadow: 6px 6px 0 var(--dot);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.th-cold-case :is(.btn, .badge, .chip, .skip) { border-radius: 0; }
+.th-cold-case :focus-visible { border-radius: 0; outline-color: var(--ink-c); }
+.th-cold-case :is(h1, h2, h3, .gp__tag, .gp__meta, .chip, .badge, .btn, .foot .brand, .foot__h, .gp__crumb a, .gp__details dt, .dev figcaption, .gp__date) {
+  font-family: var(--mono); letter-spacing: 0;
+}
+.th-cold-case :is(h1, h2, h3, .chip, .badge, .btn, .gp__crumb a, .gp__details dt, .foot__h) { text-transform: uppercase; }
+.th-cold-case h2 { font-size: 1.45rem; line-height: 1.3; font-weight: 800; }
+.th-cold-case h3 { font-size: 1.15rem; line-height: 1.4; }
+.th-cold-case .gp__intro h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.05; text-shadow: 4px 4px 0 var(--dot); }
+.th-cold-case .gp__tag { font-size: 1.25rem; line-height: 1.45; }
+.th-cold-case .gp__meta { color: var(--faint); font-size: 1rem; line-height: 1.5; }
+.th-cold-case :is(.gp__card p, .gp__card li, .gp__crumb a, .doc p, .doc li, .doc strong, .doc .updated, .foot, .foot a, .foot p, .foot__about p, .foot__h, .foot__mail) { color: var(--ink-c); }
+.th-cold-case :is(.doc a, .gp__links a, .gp__card a:not(.btn), .gp__details a) { color: var(--ink-c); text-decoration: underline; text-underline-offset: 3px; }
+.th-cold-case .gp__crumb a { text-decoration: none; font-size: 1.05rem; }
+.th-cold-case .doc h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; }
+.th-cold-case .doc .updated { font-size: 1rem; }
+.th-cold-case .ticks li::before { border-radius: 0; background: var(--ink-c); }
+.th-cold-case :is(.gp__date, .foot, .foot__h) { font-size: 1rem; }
+.th-cold-case .gp__details dt { font-size: .95rem; color: var(--faint); }
+
+/* buttons, badges, status */
+.th-cold-case :is(.btn--outline, .badge, .chip) { background: var(--paper); color: var(--ink-c); border: 2px solid var(--ink-c); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 3px 3px 0 var(--dot); }
+.th-cold-case :is(.btn--outline, .badge) { font-size: 1rem; line-height: 1.3; text-align: center; justify-content: center; }
+.th-cold-case .chip { font-size: .95rem; }
+.th-cold-case .chip::before { border-radius: 0; box-shadow: none; background: var(--ink-c); }
+.th-cold-case .btn--cta { background: var(--ink-c); color: var(--paper); }
+.th-cold-case .btn--off { background: transparent; color: var(--ink-c); border: 3px dashed var(--ink-c); font-size: 1.05rem; text-align: center; }
+
+/* the store art, framed like a photograph clipped into the file */
+.th-cold-case .gp__banner { display: block; width: calc(100% - 20px); height: auto; margin: 6px 10px 8px; box-shadow: 0 0 0 3px #F3EAD3, 0 0 0 7px #191613; }
+.th-cold-case .dev figcaption { color: var(--ink-c); font-size: .92rem; line-height: 1.4; }
+
+/* drop-down cards, and the lighter boxes inside them */
+.th-cold-case details.gp__card.drop { padding: 0; }
+.th-cold-case .drop > summary::after { color: var(--ink-c); background: var(--box); }
+.th-cold-case .drop--sub { border: 2px solid var(--ink-c); background: var(--box); }
+.th-cold-case .doc .drop--sub h2 { font-size: 1.15rem; margin: 0; }
+.th-cold-case .gp__update { border-top: 2px dashed var(--line); }
+.th-cold-case .gp__update:first-of-type { border-top: 0; }
+.th-cold-case .drop__body .gp__update { background: var(--box); border: 2px solid var(--ink-c); padding: 14px 18px; margin-top: 12px; }
+.th-cold-case .drop__body .gp__update:first-of-type { margin-top: 0; }
+
+/* top bar: the website's own glass bar, shape and type, in the game's paper and ink */
+.th-cold-case .top {
+  --glass-hi: rgba(255, 251, 240, .98); --glass: rgba(243, 234, 211, .98); --edge: rgba(25, 22, 19, .55); --edge-soft: rgba(25, 22, 19, .25);
+  --shine: rgba(255, 255, 255, .7); --ink: #191613; --muted: #191613; --btn-bg: #191613; --btn-ink: #F3EAD3;
+}
+@media (prefers-color-scheme: dark) {
+  .th-cold-case .top {
+    --glass-hi: rgba(62, 54, 45, .98); --glass: rgba(34, 30, 26, .98); --edge: rgba(243, 234, 211, .5); --edge-soft: rgba(243, 234, 211, .2);
+    --shine: rgba(243, 234, 211, .25); --ink: #F3EAD3; --muted: #F3EAD3; --btn-bg: #F3EAD3; --btn-ink: #191613;
+  }
+}
+@media (max-width: 420px) {
+  .th-cold-case .doc { padding-inline: 16px; }
+  .th-cold-case :is(.gp__card, .doc) .drop > summary > h2 { font-size: 1.15rem; }
+  .th-cold-case :is(.gp__card, .doc) .drop--sub > summary > h2 { font-size: 1rem; }
+}

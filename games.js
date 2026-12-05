@@ -160,7 +160,7 @@ window.GAMES = [
     genre: "Kaiju pet, idle economy and city destruction",
     platforms: "iPhone Duo, iPhone, iPad",
     size: "third",
-    media: { src: "hatch-unfolded.png", alt: "A giant armored kaiju, Ferrox, smashing through an isometric city at dusk in Hatch & Smash.", pixel: true },
+    media: { src: "hatch-unfolded.png", alt: "An ice-blue crystal kaiju, Geodrax, firing beams through a desert city in Hatch & Smash.", pixel: true },
     summary:
       "A free pixel-art Kaiju pet, idle economy and city destruction game. On a foldable iPhone, folded is Hatch mode and unfolded is Smash mode; other iPhones and iPad switch with one key. Designed for the iPhone Duo, and it also runs on iPhone and iPad.",
     features: [
@@ -212,6 +212,8 @@ window.GAMES = [
   {
     id: "cold-case",
     pixelArt: true,
+    theme: "cold-case",
+    banner: ["media/cold-case/header.png", 1965, 843, "Cold Case: a detective under a streetlamp in front of a dithered city at night."],
     released: "", appStore: "", updates: [
       { date: "2026-10-21", title: "Ten cases make a season", body: "A run is now a season of ten cases that ends in a finale boss. Higher Heat levels add harder rules for the whole season, and the daily case has a spoiler-free share card with streak freezes." },
       { date: "2026-10-21", title: "A cork board for big screens", body: "On a wide display such as the unfolded Duo or an iPad, evidence goes on a cork board. Drag a clue onto a suspect to pin it, and a note hangs from a string." },
@@ -266,7 +268,7 @@ window.GAMES = [
     features: [
       "One or two players on one iPhone or iPad",
       "Three computer skill levels",
-      "99 Game Center achievements and 12 leaderboards",
+      "12 Game Center leaderboards",
       "Progress follows you between your devices with iCloud",
       "Light and dark looks, with menu music",
       "Designed for iPhone Duo, and plays on other iPhones and on iPad",
@@ -374,9 +376,9 @@ window.PRIVACY = {
     note: "",
     short: "We do not collect any information from you. Pixel Cabinet has no accounts, ads, analytics, tracking or in-app purchases, and we run no servers for it. If you use iCloud or Game Center, Apple provides those services under Apple's privacy policy.",
     sections: [
-      { h: "What is kept on your device", p: ["The app saves, in its own storage: your settings (appearance, sound, controls and computer skill), best scores and game statistics, achievement and leaderboard progress, your play-money chip balance, games in progress in the games that can be resumed, and which first-time tips you have seen. We never receive any of it. Deleting the app deletes what it keeps on your device."] },
-      { h: "iCloud", p: ["If you are signed in to iCloud, the app uses Apple's iCloud key-value storage to keep your settings, best scores, achievement and leaderboard progress, chip balance and seen tips the same on your own devices. This data is held in your iCloud account under Apple's privacy policy. We cannot see it. You can turn it off for the app in your device's iCloud settings. Games in progress are not synced."] },
-      { h: "Game Center", p: ["If you are signed in to Apple's Game Center, the app sends your achievements and scores to Game Center and shows leaderboards, including other players' Game Center names and scores. Your own Game Center name and scores may be visible to other players, as your Game Center settings allow. Apple provides this service under Apple's privacy policy. We never see your Apple Account. The app works if you are not signed in."] },
+      { h: "What is kept on your device", p: ["The app saves, in its own storage: your settings (appearance, sound, controls and computer skill), best scores and game statistics, leaderboard progress, your play-money chip balance, games in progress in the games that can be resumed, and which first-time tips you have seen. We never receive any of it. Deleting the app deletes what it keeps on your device."] },
+      { h: "iCloud", p: ["If you are signed in to iCloud, the app uses Apple's iCloud key-value storage to keep your settings, best scores, leaderboard progress, chip balance and seen tips the same on your own devices. This data is held in your iCloud account under Apple's privacy policy. We cannot see it. You can turn it off for the app in your device's iCloud settings. Games in progress are not synced."] },
+      { h: "Game Center", p: ["If you are signed in to Apple's Game Center, the app sends your scores to Game Center and shows leaderboards, including other players' Game Center names and scores. Your own Game Center name and scores may be visible to other players, as your Game Center settings allow. Apple provides this service under Apple's privacy policy. We never see your Apple Account. The app works if you are not signed in."] },
       { h: "What the app does not do", ul: [
         "It does not ask for your name, email address or any account.",
         "It does not use your camera, microphone, photos, contacts or location.",
