@@ -73,10 +73,39 @@ body.th-hatch-and-smash {
 
 /* top bar: the website's own glass bar, shape and type, tinted olive steel with the red glow of the city */
 .th-hatch-and-smash .top {
-  --glass-hi: rgba(106, 117, 84, .8); --glass: rgba(27, 38, 32, .82); --edge: rgba(201, 217, 138, .45); --edge-soft: rgba(201, 217, 138, .16);
+  --glass-hi: rgba(80, 90, 62, .98); --glass: rgba(27, 38, 32, .98); --edge: rgba(201, 217, 138, .45); --edge-soft: rgba(201, 217, 138, .16);
   --shine: rgba(232, 226, 200, .3); --ink: #e8e2c8; --muted: #e8e2c8; --btn-bg: #d9b441; --btn-ink: #0d1210;
 }
 .th-hatch-and-smash .top__row { background-image: linear-gradient(90deg, transparent 55%, rgba(200, 69, 43, .38)), linear-gradient(150deg, var(--glass-hi), var(--glass)); }
 
-/* the pixel headings have no line box of their own, so give the label above one some air */
-.th-hatch-and-smash .chip + h2 { margin-top: 18px; }
+/* larger, easy-to-read type (owner, 2026-12-05); the top bar keeps the site's own sizes */
+body.th-hatch-and-smash { font-size: 1.1875rem; }
+.th-hatch-and-smash h2 { font-size: 1.45rem; }
+.th-hatch-and-smash h3 { font-size: 1.15rem; line-height: 1.4; }
+.th-hatch-and-smash .gp__tag { font-size: 1.35rem; }
+.th-hatch-and-smash .gp__meta { font-size: 1rem; line-height: 1.5; }
+.th-hatch-and-smash .gp__crumb a { font-size: 1.05rem; }
+.th-hatch-and-smash :is(.btn--outline, .btn--cta) { font-size: 1rem; line-height: 1.3; text-align: center; justify-content: center; }
+.th-hatch-and-smash .btn--cta { font-size: 1.1rem; }
+.th-hatch-and-smash :is(.badge, .chip) { font-size: .95rem; }
+.th-hatch-and-smash .dev figcaption { font-size: .92rem; line-height: 1.4; }
+.th-hatch-and-smash .gp__details dt { font-size: .95rem; }
+.th-hatch-and-smash .doc h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.th-hatch-and-smash .doc h2 { font-size: 1.25rem; }
+.th-hatch-and-smash .doc .updated { font-size: 1rem; }
+
+/* drop-down plates: the hazard stripe stays above the title */
+.th-hatch-and-smash details.gp__card.drop { padding: 18px 0 0; }
+.th-hatch-and-smash .drop > summary::after { color: var(--amber); background: var(--void); }
+.th-hatch-and-smash .drop--sub { border-color: var(--olive-hi); }
+.th-hatch-and-smash .gp__faq .drop--sub h3 { text-transform: none; letter-spacing: 0; }
+.th-hatch-and-smash .doc .drop--sub h2 { font-size: 1.15rem; }
+.th-hatch-and-smash .gp__date, .th-hatch-and-smash .foot, .th-hatch-and-smash .foot__h { font-size: 1rem; }
+@media (max-width: 420px) {
+  .th-hatch-and-smash .doc { padding-inline: 16px; }
+  .th-hatch-and-smash :is(.gp__card, .doc) .drop > summary > h2 { font-size: 1.15rem; }
+  .th-hatch-and-smash :is(.gp__card, .doc) .drop--sub > summary > :is(h2, h3) { font-size: 1rem; }
+}
+
+/* boxes inside a window are one step lighter than the window, so they are easy to pick out */
+.th-hatch-and-smash :is(.drop--sub, .drop__body .gp__fold > div, .drop__body .gp__cat) { background: #2c3a2f; }

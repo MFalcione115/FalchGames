@@ -538,3 +538,33 @@ p { margin: 0 0 1em; }
 
 /* a themed game's header art */
 .gp__banner { display: block; width: 100%; height: auto; }
+
+/* drop-down sections (the game-themed pages) */
+.drop { min-width: 0; }
+.drop > summary { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px;
+  min-height: 72px; padding: 16px 76px 16px clamp(18px, 3vw, 34px); cursor: pointer; list-style: none; }
+.drop > summary::-webkit-details-marker { display: none; }
+.drop.drop > summary > :is(h2, h3) { margin: 0; align-self: stretch; min-width: 0; max-width: none; text-align: left; }
+.drop.drop > summary > .chip, .drop.drop > summary > .dc__label { margin: 0; }
+.drop > summary::after { content: "+"; position: absolute; right: clamp(14px, 2.4vw, 26px); top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid currentColor; font: 700 26px/1 ui-monospace, Menlo, monospace; }
+.drop[open] > summary::after { content: "\2212"; }
+.drop > summary:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+.drop > .drop__body { padding: 4px clamp(18px, 3vw, 34px) clamp(20px, 3vw, 30px); }
+.drop.drop > .drop__body > :first-child { margin-top: 0; }
+.drop.drop > .drop__body > :last-child { margin-bottom: 0; }
+.drop--sub { margin: 12px 0 0; border: 2px solid var(--edge-soft); }
+.drop.drop--sub > summary { min-height: 62px; padding-block: 12px; padding-left: 18px; }
+.drop.drop--sub > summary::after { right: 12px; width: 34px; height: 34px; font-size: 22px; }
+.drop.drop--sub > .drop__body { padding-inline: 18px; padding-bottom: 18px; }
+.drop--sub + :is(h2, p) { margin-top: 1.8em; }
+@media print { .drop::details-content { content-visibility: visible; display: block; } .drop > summary::after { display: none; } }
+@media (max-width: 420px) {
+  .drop > summary { padding-left: 14px; padding-right: 60px; }
+  .drop > summary::after { right: 12px; width: 34px; height: 34px; font-size: 22px; }
+  .drop > .drop__body { padding-inline: 14px; }
+  .drop.drop--sub > summary { padding-left: 12px; padding-right: 50px; }
+  .drop.drop--sub > summary::after { right: 8px; width: 30px; height: 30px; font-size: 20px; }
+  .drop.drop--sub > .drop__body { padding-inline: 12px; }
+}
+

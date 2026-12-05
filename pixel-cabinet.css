@@ -9,7 +9,7 @@ body.th-pixel-cabinet {
   --void: #12101C;
   --bg: #7FD0F5; --ink: #12101C; --muted: #12101C; --faint: #3B2A5B; --link: #2D4A9E;
   --line: rgba(18, 16, 28, .25); --glass: #F9E79F; --glass-hi: #F9E79F; --edge: #12101C; --edge-soft: rgba(18, 16, 28, .3);
-  --panel: #F9E79F; --panel-hi: #FDF6CF; --panel-lo: #C9B565; --head: #2D4A9E; --btn-bg: #2D4A9E; --btn-ink: #E8F4F8;
+  --box: #FFF9DE; --panel: #F9E79F; --panel-hi: #FDF6CF; --panel-lo: #C9B565; --head: #2D4A9E; --btn-bg: #2D4A9E; --btn-ink: #E8F4F8;
   --sky: url("media/pixel-cabinet/sky-light.png"); --stars: url("media/pixel-cabinet/stars-light.png"); --title-shadow: #F9E79F;
   background: var(--bg); color: var(--ink);
 }
@@ -17,7 +17,7 @@ body.th-pixel-cabinet {
   body.th-pixel-cabinet {
     --bg: #12101C; --ink: #E8F4F8; --muted: #E8F4F8; --faint: #E8F4F8; --link: #F9E79F;
     --line: rgba(232, 244, 248, .25); --glass: #2D4A9E; --glass-hi: #2D4A9E; --edge-soft: rgba(232, 244, 248, .3);
-    --panel: #2D4A9E; --panel-hi: #5C79C4; --panel-lo: #1C2F66; --head: #F9E79F; --btn-bg: #F9E79F; --btn-ink: #12101C;
+    --box: #3A59B2; --panel: #2D4A9E; --panel-hi: #5C79C4; --panel-lo: #1C2F66; --head: #F9E79F; --btn-bg: #F9E79F; --btn-ink: #12101C;
     --sky: url("media/pixel-cabinet/sky-dark.png"); --stars: url("media/pixel-cabinet/stars-dark.png"); --title-shadow: #C2486A;
   }
 }
@@ -39,11 +39,11 @@ body.th-pixel-cabinet {
 /* bitmap type for titles, labels and buttons; long reading text stays in the system font */
 .th-pixel-cabinet :is(h1, h2, h3, .gp__tag, .gp__meta, .chip, .badge, .btn, .foot .brand, .gp__crumb a, .gp__details dt, .dev figcaption) { font-family: var(--pixel); letter-spacing: 0; }
 .th-pixel-cabinet :is(h1, h2) { color: var(--head); font-weight: 700; text-wrap: balance; }
-.th-pixel-cabinet h3 { color: var(--head); font-size: 1rem; }
-.th-pixel-cabinet h2 { font-size: 1.3rem; line-height: 1.25; }
+.th-pixel-cabinet h3 { color: var(--head); font-size: 1.2rem; line-height: 1.35; }
+.th-pixel-cabinet h2 { font-size: 1.5rem; line-height: 1.3; }
 .th-pixel-cabinet .gp__intro h1 { color: var(--ink); font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.1; text-shadow: 4px 4px 0 var(--title-shadow); }
-.th-pixel-cabinet .gp__tag { color: var(--head); font-size: 1.05rem; font-weight: 400; }
-.th-pixel-cabinet .gp__meta { color: var(--faint); font-size: .85rem; }
+.th-pixel-cabinet .gp__tag { color: var(--head); font-size: 1.2rem; line-height: 1.45; font-weight: 400; }
+.th-pixel-cabinet .gp__meta { color: var(--faint); font-size: 1.05rem; line-height: 1.5; }
 .th-pixel-cabinet .doc h1 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); line-height: 1.2; }
 .th-pixel-cabinet .doc :is(p, li, strong, .updated) { color: var(--muted); }
 .th-pixel-cabinet :is(.doc a, .gp__links a, .gp__card a:not(.btn)) { color: var(--link); }
@@ -55,35 +55,54 @@ body.th-pixel-cabinet {
   background: var(--panel); color: var(--ink); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: 0 -3px 0 var(--void), 0 3px 0 var(--void), -3px 0 0 var(--void), 3px 0 0 var(--void), inset 3px 3px 0 var(--panel-hi), inset -3px -3px 0 var(--panel-lo);
 }
-.th-pixel-cabinet :is(.btn--outline, .badge) { font-size: .82rem; font-weight: 400; }
-.th-pixel-cabinet .chip { font-size: .8rem; }
+.th-pixel-cabinet :is(.btn--outline, .badge) { font-size: 1rem; line-height: 1.3; font-weight: 400; text-align: center; justify-content: center; }
+.th-pixel-cabinet .chip { font-size: .95rem; }
 .th-pixel-cabinet .chip::before { border-radius: 0; box-shadow: none; background: #F2745C; }
 .th-pixel-cabinet .badges, .th-pixel-cabinet .gp__legal { gap: 14px; }
-.th-pixel-cabinet .btn--off { background: transparent; color: var(--ink); border: 3px dashed var(--head); box-shadow: none; font-size: .9rem; }
+.th-pixel-cabinet .btn--off { background: transparent; color: var(--ink); border: 3px dashed var(--head); box-shadow: none; font-size: 1.05rem; text-align: center; }
 
 /* the store banner, the game list as menu tiles, and the screenshots */
 .gp__banner { display: block; width: 100%; height: auto; box-shadow: 0 -3px 0 #12101C, 0 3px 0 #12101C, -3px 0 0 #12101C, 3px 0 0 #12101C, 0 0 0 6px #F7B267; image-rendering: pixelated; }
-.th-pixel-cabinet .gp__catalog { background: transparent; box-shadow: none; padding-inline: 3px; }
-.th-pixel-cabinet .gp__catalog > h2 { color: var(--ink); }
 .gp__cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 900px) { .gp__cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .gp__cats { grid-template-columns: minmax(0, 1fr); } }
 .gp__cat { padding: 20px 20px 18px; }
 .gp__cat h3 { margin: 0 0 .5em; }
-.gp__cat p { margin: 0; font-size: .95rem; }
+.gp__cat p { margin: 0; font-size: 1.1rem; }
 .th-pixel-cabinet .gp__shots img { border-radius: 0; box-shadow: 0 0 0 3px #F7B267; }
 .th-pixel-cabinet .gp__shots { padding: 4px 4px 14px; }
-.th-pixel-cabinet .dev figcaption { color: var(--ink); font-size: .7rem; }
+.th-pixel-cabinet .dev figcaption { color: var(--ink); font: 600 .95rem/1.4 var(--body); }
 .th-pixel-cabinet :focus-visible { border-radius: 0; }
 
 /* top bar: the website's own glass bar, shape and type, tinted with the game's night sky */
 .th-pixel-cabinet .top {
-  --glass-hi: rgba(255, 255, 255, .85); --glass: rgba(127, 208, 245, .55); --edge: rgba(45, 74, 158, .45); --edge-soft: rgba(45, 74, 158, .22);
+  --glass-hi: rgba(255, 255, 255, .98); --glass: rgba(196, 232, 248, .98); --edge: rgba(45, 74, 158, .45); --edge-soft: rgba(45, 74, 158, .22);
   --shine: rgba(255, 255, 255, .8); --ink: #12101C; --muted: #3B2A5B; --btn-bg: #2D4A9E; --btn-ink: #E8F4F8;
 }
 @media (prefers-color-scheme: dark) {
   .th-pixel-cabinet .top {
-    --glass-hi: rgba(122, 59, 126, .78); --glass: rgba(45, 74, 158, .72); --edge: rgba(249, 231, 159, .5); --edge-soft: rgba(249, 231, 159, .18);
+    --glass-hi: rgba(104, 52, 110, .98); --glass: rgba(40, 62, 128, .98); --edge: rgba(249, 231, 159, .5); --edge-soft: rgba(249, 231, 159, .18);
     --shine: rgba(249, 231, 159, .35); --ink: #E8F4F8; --muted: #E8F4F8; --btn-bg: #F9E79F; --btn-ink: #12101C;
   }
 }
+
+/* larger, easy-to-read type (owner, 2026-12-05); the top bar keeps the site's own sizes */
+body.th-pixel-cabinet { font-size: 1.1875rem; }
+.th-pixel-cabinet .gp__crumb a { font-size: 1.05rem; }
+.th-pixel-cabinet .gp__details dt { font-size: .95rem; }
+.th-pixel-cabinet .doc .updated { font-size: 1rem; }
+.th-pixel-cabinet details.gp__card.drop { padding: 0; }
+.th-pixel-cabinet .drop > summary::after { color: var(--head); }
+.th-pixel-cabinet .drop--sub { border: 3px solid var(--void); }
+.th-pixel-cabinet .doc .drop--sub h2 { font-size: 1.15rem; margin: 0; }
+/* long questions read better in the system font */
+.th-pixel-cabinet .gp__faq .drop--sub h3 { font-family: var(--body); font-size: 1.15rem; font-weight: 700; }
+.th-pixel-cabinet .gp__date, .th-pixel-cabinet .foot, .th-pixel-cabinet .foot__h { font-size: 1rem; }
+@media (max-width: 420px) {
+  .th-pixel-cabinet .doc { padding-inline: 16px; }
+  .th-pixel-cabinet :is(.gp__card, .doc) .drop > summary > h2 { font-size: 1.15rem; }
+  .th-pixel-cabinet :is(.gp__card, .doc) .drop--sub > summary > :is(h2, h3) { font-size: 1rem; }
+}
+
+/* boxes inside a window are one step lighter than the window, so they are easy to pick out */
+.th-pixel-cabinet .drop--sub, .th-pixel-cabinet .drop__body :is(.gp__cat, .gp__fold > div) { background: var(--box); }
