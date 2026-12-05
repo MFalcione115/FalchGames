@@ -245,6 +245,7 @@ window.GAMES = [
     price: "One-time purchase",
     rating: "18+ (simulated gambling)",
     theme: "pixel-cabinet",
+    media: { src: "media/pixel-cabinet/card.webp", alt: "Pixel Cabinet, 36 classic games." },
     banner: ["media/pixel-cabinet/header.webp", 1920, 823, "Pixel Cabinet, 36 classic games."],
     shots: [["media/pixel-cabinet/duo-01.webp", 620, 902, "36 classic games, no ads: the main menu."], ["media/pixel-cabinet/duo-02.webp", 620, 902, "Chess, checkers and more: a chess game."], ["media/pixel-cabinet/duo-03.webp", 620, 902, "2 players, 1 screen: two-player checkers."], ["media/pixel-cabinet/duo-04.webp", 620, 902, "Solitaire and card games."], ["media/pixel-cabinet/duo-05.webp", 620, 902, "Mini golf, pool and pinball: a mini golf hole."], ["media/pixel-cabinet/duo-06.webp", 620, 902, "Puzzles for any moment: sudoku."]],
     size: "third",
