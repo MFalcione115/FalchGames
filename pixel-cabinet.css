@@ -1,0 +1,87 @@
+/* Pixel Cabinet pages: the game's own look (its sixteen colours, Silkscreen type, notched bevelled panels and
+   dithered sky). Dark follows the game's night menu, light its pale one. Loaded after styles.css.
+   Silkscreen: SIL Open Font Licence, fonts/Silkscreen-OFL.txt. */
+@font-face { font-family: "Silkscreen"; src: url("fonts/Silkscreen-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Silkscreen"; src: url("fonts/Silkscreen-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+body.th-pixel-cabinet {
+  --pixel: "Silkscreen", ui-monospace, monospace;
+  --void: #12101C;
+  --bg: #7FD0F5; --ink: #12101C; --muted: #12101C; --faint: #3B2A5B; --link: #2D4A9E;
+  --line: rgba(18, 16, 28, .25); --glass: #F9E79F; --glass-hi: #F9E79F; --edge: #12101C; --edge-soft: rgba(18, 16, 28, .3);
+  --panel: #F9E79F; --panel-hi: #FDF6CF; --panel-lo: #C9B565; --head: #2D4A9E; --btn-bg: #2D4A9E; --btn-ink: #E8F4F8;
+  --sky: url("media/pixel-cabinet/sky-light.png"); --stars: url("media/pixel-cabinet/stars-light.png"); --title-shadow: #F9E79F;
+  background: var(--bg); color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  body.th-pixel-cabinet {
+    --bg: #12101C; --ink: #E8F4F8; --muted: #E8F4F8; --faint: #E8F4F8; --link: #F9E79F;
+    --line: rgba(232, 244, 248, .25); --glass: #2D4A9E; --glass-hi: #2D4A9E; --edge-soft: rgba(232, 244, 248, .3);
+    --panel: #2D4A9E; --panel-hi: #5C79C4; --panel-lo: #1C2F66; --head: #F9E79F; --btn-bg: #F9E79F; --btn-ink: #12101C;
+    --sky: url("media/pixel-cabinet/sky-dark.png"); --stars: url("media/pixel-cabinet/stars-dark.png"); --title-shadow: #C2486A;
+  }
+}
+/* the dithered sky and its stars sit still behind the page */
+.th-pixel-cabinet::before { inset: 0; opacity: 1; filter: none; animation: none; background: var(--sky) repeat-x 0 0 / 12px 100%; image-rendering: pixelated; }
+.th-pixel-cabinet::after { opacity: 1; background: var(--stars) repeat 0 0 / 420px 390px; image-rendering: pixelated; }
+
+/* panels: square, notched corners, a dark outline and a light-over-dark bevel */
+.th-pixel-cabinet :is(.top__row, .foot__row, .gp__card, .doc, .gp__cat) {
+  background: var(--panel); border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 -3px 0 var(--void), 0 3px 0 var(--void), -3px 0 0 var(--void), 3px 0 0 var(--void),
+    inset 3px 3px 0 var(--panel-hi), inset -3px -3px 0 var(--panel-lo);
+}
+.th-pixel-cabinet :is(.btn, .badge, .chip, .top__mail, .nav a) { border-radius: 0; }
+.th-pixel-cabinet .skip { border-radius: 0; }
+.th-pixel-cabinet .foot { color: var(--ink); }
+.th-pixel-cabinet :is(.foot a, .foot p, .foot__about p, .foot__h, .nav a, .foot__mail) { color: var(--ink); }
+.th-pixel-cabinet .nav a:is(:hover, [aria-current="page"]) { background: var(--btn-bg); color: var(--btn-ink); }
+
+/* bitmap type for titles, labels and buttons; long reading text stays in the system font */
+.th-pixel-cabinet :is(h1, h2, h3, .gp__tag, .gp__meta, .chip, .badge, .btn, .top__mail, .nav a, .brand, .gp__crumb a, .gp__details dt, .dev figcaption) { font-family: var(--pixel); letter-spacing: 0; }
+.th-pixel-cabinet :is(h1, h2) { color: var(--head); font-weight: 700; text-wrap: balance; }
+.th-pixel-cabinet h3 { color: var(--head); font-size: 1rem; }
+.th-pixel-cabinet h2 { font-size: 1.3rem; line-height: 1.25; }
+.th-pixel-cabinet .gp__intro h1 { color: var(--ink); font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.1; text-shadow: 4px 4px 0 var(--title-shadow); }
+.th-pixel-cabinet .gp__tag { color: var(--head); font-size: 1.05rem; font-weight: 400; }
+.th-pixel-cabinet .gp__meta { color: var(--faint); font-size: .85rem; }
+.th-pixel-cabinet .doc h1 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); line-height: 1.2; }
+.th-pixel-cabinet .doc :is(p, li, strong, .updated) { color: var(--muted); }
+.th-pixel-cabinet :is(.doc a, .gp__links a, .gp__card a:not(.btn)) { color: var(--link); }
+.th-pixel-cabinet :is(.gp__card p, .gp__card li, .gp__crumb a) { color: var(--ink); }
+.th-pixel-cabinet .ticks li::before { border-radius: 0; }
+
+/* buttons, badges, status */
+.th-pixel-cabinet :is(.btn--outline, .badge, .chip) {
+  background: var(--panel); color: var(--ink); border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 -3px 0 var(--void), 0 3px 0 var(--void), -3px 0 0 var(--void), 3px 0 0 var(--void), inset 3px 3px 0 var(--panel-hi), inset -3px -3px 0 var(--panel-lo);
+}
+.th-pixel-cabinet :is(.btn--outline, .badge) { font-size: .82rem; font-weight: 400; }
+.th-pixel-cabinet .chip { font-size: .8rem; }
+.th-pixel-cabinet .chip::before { border-radius: 0; box-shadow: none; background: #F2745C; }
+.th-pixel-cabinet .badges, .th-pixel-cabinet .gp__legal { gap: 14px; }
+.th-pixel-cabinet .btn--off { background: transparent; color: var(--ink); border: 3px dashed var(--head); box-shadow: none; font-size: .9rem; }
+.th-pixel-cabinet .top__mail { background: var(--btn-bg); color: var(--btn-ink); font-size: .75rem; }
+
+/* the store banner, the game list as menu tiles, and the screenshots */
+.gp__banner { display: block; width: 100%; height: auto; box-shadow: 0 -3px 0 #12101C, 0 3px 0 #12101C, -3px 0 0 #12101C, 3px 0 0 #12101C, 0 0 0 6px #F7B267; image-rendering: pixelated; }
+.th-pixel-cabinet .gp__catalog { background: transparent; box-shadow: none; padding-inline: 3px; }
+.th-pixel-cabinet .gp__catalog > h2 { color: var(--ink); }
+.gp__cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .gp__cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gp__cats { grid-template-columns: minmax(0, 1fr); } }
+.gp__cat { padding: 20px 20px 18px; }
+.gp__cat h3 { margin: 0 0 .5em; }
+.gp__cat p { margin: 0; font-size: .95rem; }
+.th-pixel-cabinet .gp__shots img { border-radius: 0; box-shadow: 0 0 0 3px #F7B267; }
+.th-pixel-cabinet .gp__shots { padding: 4px 4px 14px; }
+.th-pixel-cabinet .dev figcaption { color: var(--ink); font-size: .7rem; }
+.th-pixel-cabinet :focus-visible { border-radius: 0; }
+
+/* the bitmap font is wide: keep the header on one line on phones */
+@media (max-width: 600px) {
+  .th-pixel-cabinet .top__row { padding-inline: 12px 6px; }
+  .th-pixel-cabinet .brand { font-size: .8rem; }
+  .th-pixel-cabinet .nav a { font-size: .65rem; padding-inline: 8px; }
+  .th-pixel-cabinet .top__mail { font-size: .6rem; padding-inline: 8px; }
+}
