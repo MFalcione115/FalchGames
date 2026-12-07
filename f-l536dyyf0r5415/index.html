@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Forge</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+body{font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;background:#06061a;color:#eef0fb}
+@media(prefers-color-scheme:light){body{background:#eef0fb;color:#10122a}}
+a.btn{display:inline-block;padding:12px 22px;border-radius:12px;background:#4c84e8;color:#fff;text-decoration:none;font-weight:600}
+small,code{opacity:.75;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>Forge</h1>
+<p id="v">Loading version…</p>
+<p><a class="btn" id="dl" href="Forge-0.0.1-mac.zip">Download for Mac</a></p>
+<ol>
+<li>Unzip, then double-click <b>Install Forge.command</b>.</li>
+<li>The first time on a Mac, macOS may say it can't check it: open <b>System Settings › Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b>, then double-click it again.</li>
+<li>Restart After Effects or Premiere Pro and open <b>Window › Extensions › Forge</b>.</li>
+</ol>
+<p><small id="sha"></small></p>
+<script>
+fetch("latest.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+document.getElementById("v").textContent="Version "+j.version+" · "+j.date;
+document.getElementById("dl").href=j.file;
+document.getElementById("sha").textContent="SHA-256: "+j.sha256;
+}).catch(()=>{document.getElementById("v").textContent="Version 0.0.1 · 2026-12-07"});
+</script>
+</body>
+</html>
