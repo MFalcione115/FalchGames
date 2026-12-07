@@ -99,6 +99,31 @@
         <h3>How do I ask about my data, or have it deleted?</h3>
         <p>Deleting a game deletes the data it keeps on your device. For anything else, such as an email you sent us or data in your iCloud, write to the address above. Each game's privacy policy explains what it keeps, and the <a href="privacy">site Privacy Policy</a> covers this website.</p>
 
+        <h2>Team access</h2>
+        <details class="tm">
+          <summary>Enter password</summary>
+          <form id="tmf" autocomplete="off">
+            <label for="tmp">Password</label>
+            <input id="tmp" type="password" autocomplete="off">
+            <button class="btn" type="submit">Unlock</button>
+          </form>
+          <p id="tmm" role="status"></p>
+        </details>
+        <script>
+        (function(){
+          var f=document.getElementById("tmf"), m=document.getElementById("tmm");
+          f.addEventListener("submit",function(ev){
+            ev.preventDefault();
+            var v=new TextEncoder().encode(document.getElementById("tmp").value);
+            crypto.subtle.digest("SHA-256",v).then(function(b){
+              var x=Array.prototype.map.call(new Uint8Array(b),function(n){return ("0"+n.toString(16)).slice(-2)}).join("");
+              if(x==="7c80c8d877ecee276be8337728bcb39e4a05fea8a83cb132fa30bbda49fda5c8"){m.innerHTML='<a class="btn btn--cta" href="f-l536dyyf0r5415/">Open the download page</a>';}
+              else{m.textContent="That password is not right.";}
+            });
+          });
+        })();
+        </script>
+
         <h2>Press</h2>
         <p>Fact sheet, logos, screenshots and descriptions are in the <a href="press">press kit</a>.</p>
     </div>

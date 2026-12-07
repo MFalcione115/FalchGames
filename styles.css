@@ -568,3 +568,8 @@ p { margin: 0 0 1em; }
   .drop.drop--sub > .drop__body { padding-inline: 12px; }
 }
 
+
+.tm { margin: 8px 0 24px; }
+.tm summary { cursor: pointer; font-size: 1rem; }
+.tm form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.tm input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid currentColor; background: transparent; color: inherit; }
